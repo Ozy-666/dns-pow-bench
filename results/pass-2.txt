@@ -1,0 +1,25 @@
+# pass 2, SEED=100
+# host: 4 cores, 2026-08-11 19:12:49 EEST, load 7.93 4.82 2.98
+# node v22.23.2, hash-wasm 4.12.0
+
+per probe   sha-256 (hash-wasm)  n=10 runs x 1,000,000  median 1.1003 us  min 1.0735  max 1.1231
+full solve  14 bits  n=15  median 10.8 ms  min 1.5  max 34.4  | probes median 10,217 (mean expected 16,384)  | derived from per-probe: 18.0 ms
+full solve  16 bits  n=15  median 60.2 ms  min 10.4  max 179.0  | probes median 65,174 (mean expected 65,536)  | derived from per-probe: 72.1 ms
+full solve  20 bits  n=15  median 629.8 ms  min 89.7  max 3521.4  | probes median 669,380 (mean expected 1,048,576)  | derived from per-probe: 1153.8 ms
+
+per probe   argon2id 32768 KiB t=3 p=1  n=15  median 160.8 ms  min 154.4  max 170.7
+full solve  4 bits  n=15  median 1901 ms  min 158  max 4496  | probes median 12 (mean expected 16)
+full solve  5 bits  n=15  median 4650 ms  min 1411  max 31767  | probes median 29 (mean expected 32)
+full solve  6 bits  n=15  median 4838 ms  min 1493  max 32456  | probes median 30 (mean expected 64)
+
+cores: 4, reps: 8 per configuration, medians reported
+argon2id  K=1  median 6.1 probes/s  (min 6.0, max 6.2)  efficiency 100%
+argon2id  K=2  median 8.0 probes/s  (min 7.8, max 8.1)  efficiency 65%
+argon2id  K=4  median 12.0 probes/s  (min 11.6, max 12.3)  efficiency 49%
+argon2id  K=8  median 11.7 probes/s  (min 11.5, max 11.8)  efficiency 24%
+sha256    K=1  median 926947.2 probes/s  (min 859404.1, max 989782.2)  efficiency 100%
+sha256    K=2  median 1692175.8 probes/s  (min 1610132.2, max 1761812.7)  efficiency 91%
+sha256    K=4  median 2887448.7 probes/s  (min 2669863.3, max 3108467.3)  efficiency 78%
+sha256    K=8  median 2863376.9 probes/s  (min 2696464.1, max 3173181.0)  efficiency 39%
+
+# finished 2026-08-11 19:22:11 EEST, load 7.44 4.88 3.40

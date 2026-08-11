@@ -1,0 +1,16 @@
+# pass 4, SEED=300, instrumented revision (CPU time alongside wall time)
+# host: 4 cores, 2026-08-11 19:58:34 EEST, load 0.16 0.22 0.78
+
+per probe   sha-256 (hash-wasm)  n=10 runs x 1,000,000  median 1.0880 us  min 1.0652  max 1.1420
+cores used  10960 ms CPU (user 10886, sys 74) over 10949 ms wall = 1.00 cores
+full solve  14 bits  n=15  median 15.3 ms  min 0.3  max 58.1  | probes median 14,378 (mean expected 16,384)  | derived from per-probe: 17.8 ms
+full solve  16 bits  n=15  median 83.7 ms  min 0.3  max 197.2  | probes median 84,594 (mean expected 65,536)  | derived from per-probe: 71.3 ms
+full solve  20 bits  n=15  median 499.2 ms  min 31.1  max 2493.5  | probes median 525,465 (mean expected 1,048,576)  | derived from per-probe: 1140.8 ms
+
+per probe   argon2id 32768 KiB t=3 p=1  n=15  median 162.2 ms  min 159.2  max 177.7
+cores used  2655 ms CPU (user 1950, sys 705) over 2471 ms wall = 1.07 cores
+full solve  4 bits  n=15  median 1148 ms  min 158  max 5885  | probes median 7 (mean expected 16)
+full solve  5 bits  n=15  median 1772 ms  min 150  max 14571  | probes median 11 (mean expected 32)
+full solve  6 bits  n=15  median 4229 ms  min 488  max 46705  | probes median 26 (mean expected 64)
+
+# finished 2026-08-11 20:02:29 EEST

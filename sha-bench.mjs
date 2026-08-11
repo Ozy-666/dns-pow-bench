@@ -33,13 +33,17 @@ const SEED = Number(process.env.SEED ?? 0);
 
 const B = 1_000_000, RUNS = 10, per = [];
 probe(50_000, 0);                                  // warm V8
+const cpu0 = process.cpuUsage(), wall0 = process.hrtime.bigint();
 for (let r = 0; r < RUNS; r++) {
   const s = process.hrtime.bigint();
   probe(B, r * B);
   per.push(Number(process.hrtime.bigint() - s) / 1e6 / B * 1000);   // us/probe
 }
+const cpu = process.cpuUsage(cpu0), wallMs = Number(process.hrtime.bigint() - wall0) / 1e6;
+const cpuMs = (cpu.user + cpu.system) / 1000;
 const US = med(per);
 console.log(`per probe   sha-256 (hash-wasm)  n=${RUNS} runs x ${B.toLocaleString()}  median ${US.toFixed(4)} us  min ${Math.min(...per).toFixed(4)}  max ${Math.max(...per).toFixed(4)}`);
+console.log(`cores used  ${cpuMs.toFixed(0)} ms CPU (user ${(cpu.user/1000).toFixed(0)}, sys ${(cpu.system/1000).toFixed(0)}) over ${wallMs.toFixed(0)} ms wall = ${(cpuMs/wallMs).toFixed(2)} cores`);
 
 function solve(bits, seed) {
   const s = process.hrtime.bigint();

@@ -21,13 +21,20 @@ const SEED = Number(process.env.SEED ?? 0);
 const M = 32768, T = 3, P = 1, N = 15;
 const opts = { salt: SALT, parallelism: P, iterations: T, memorySize: M, hashLength: 32, outputType: 'binary' };
 
+// CPU time is taken across the whole probe loop as well as wall time. At p=1 one
+// search is one thread: the ratio should sit at about 1.0, and anything near 2.0
+// would mean the implementation is using lanes the parameters did not ask for.
 const per = [];
+const cpu0 = process.cpuUsage(), wall0 = process.hrtime.bigint();
 for (let i = 0; i < N; i++) {
   const s = process.hrtime.bigint();
   await argon2id({ ...opts, password: `probe:${i}` });
   per.push(Number(process.hrtime.bigint() - s) / 1e6);
 }
+const cpu = process.cpuUsage(cpu0), wallMs = Number(process.hrtime.bigint() - wall0) / 1e6;
+const cpuMs = (cpu.user + cpu.system) / 1000;
 console.log(`per probe   argon2id ${M} KiB t=${T} p=${P}  n=${N}  median ${med(per).toFixed(1)} ms  min ${Math.min(...per).toFixed(1)}  max ${Math.max(...per).toFixed(1)}`);
+console.log(`cores used  ${cpuMs.toFixed(0)} ms CPU (user ${(cpu.user/1000).toFixed(0)}, sys ${(cpu.system/1000).toFixed(0)}) over ${wallMs.toFixed(0)} ms wall = ${(cpuMs/wallMs).toFixed(2)} cores`);
 
 async function solve(bits, seed) {
   const s = process.hrtime.bigint();

@@ -34,10 +34,12 @@ constant in the size of the search, which is what makes the whole arrangement af
 to operate. Divide one by the other and you have the trade you are actually making.
 
 **The maximum matters more than the median.** The number of probes to a solution is
-geometrically distributed, so a full-solve median tells you very little on its own. In the
-run below, six bits of Argon2id has a median under seven seconds and a worst case of
-forty-seven. The median is what you design for; the maximum is what makes someone close
-the tab. Every table here prints both, and nothing should be quoted from a single run.
+geometrically distributed, so a full-solve median tells you very little on its own. In
+[`results/`](results/), six bits of Argon2id has a median between 4.8 and 6.8 seconds
+depending on which pass you read, and a worst single run of 48.8 seconds. The median is
+what you design for; the maximum is what makes someone close the tab. Every table here
+prints both, and nothing should be quoted from a single run - three passes of the same
+measurement moved the four-bit median by 69 %.
 
 ---
 
@@ -58,7 +60,16 @@ at eight workers wants a spare 256 MiB.
 ```bash
 node sha-bench.mjs      # ~30 s
 node argon-bench.mjs    # ~5 min, dominated by the 6-bit solves
-node conc-bench.mjs     # ~6 min, 8 repetitions per configuration
+node conc-bench.mjs     # ~4 min, 8 repetitions per configuration
+```
+
+`SEED` changes which nonces the searches start from, so repeated passes sample the search
+itself rather than only the timings. `results/run-all.sh` runs the suite three times at
+three seeds, which is the minimum worth drawing a conclusion from:
+
+```bash
+SEED=100 node argon-bench.mjs
+./results/run-all.sh
 ```
 
 `wasm-bench.mjs` needs a WebAssembly module that keeps the search loop inside wasm and
