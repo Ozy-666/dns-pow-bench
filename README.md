@@ -24,7 +24,7 @@ from that run is in [`results/`](results/).
 | `sha-bench.mjs` | What does a SHA-256 probe cost, and what does a full solve really take? | how many bits |
 | `argon-bench.mjs` | The same two, for Argon2id at a given memory size | which work function |
 | `conc-bench.mjs` | With several searches at once, who pays: the fleet, or the person with six tabs open? | which work function |
-| `wasm-bench.mjs` | The same per-probe cost for a compiled searcher that keeps the loop inside wasm | - |
+| `wasm-bench.mjs` | Per-probe cost and real full solves for a compiled searcher that keeps the loop inside wasm | how many bits |
 
 Two numbers do most of the work.
 

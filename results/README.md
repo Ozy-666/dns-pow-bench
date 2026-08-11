@@ -102,6 +102,27 @@ under the same load and moved by 2 %. It is the distribution. The number of prob
 solution is geometric, its standard deviation is as large as its mean, and a median of
 fifteen draws is a noisy estimator of a heavy-tailed quantity.
 
+## The compute tier, measured rather than derived
+
+`pass-5-compute-measured.txt`. The article this repository backs spent its first four days
+publishing the compute tier as arithmetic - `2^bits` multiplied by the per-probe cost -
+because the only real searches available were Argon2id's. The compiled searcher exposes a
+solve entry point, so they can simply be run: fifteen independent searches per difficulty,
+a different token each time.
+
+| difficulty | derived mean | **measured median** | slowest of 15 |
+|---|---|---|---|
+| 14 bits | 6.2 ms | 7.0 ms | 40.9 ms |
+| 16 bits | 24.8 ms | 19.7 ms | 75.7 ms |
+| 20 bits | 396.2 ms | 215.0 ms | 1.27 s |
+| 26 bits | 25.36 s | **19.07 s** | **64.44 s** |
+
+Two things fall out. The measured medians sit below the derived means, as they must - the
+mean of a geometric trial count is about 1.44 times its median - and the ratio wanders
+between 1.13 and 0.54 across four difficulties because fifteen samples is fifteen samples.
+And the tail is worse than the headline: a 26-bit challenge whose median is 19 seconds
+made one search in fifteen wait more than a minute.
+
 **What to take from that:** quote per-probe costs and efficiency ratios. Treat any
 single full-solve median as an order of magnitude, always print the maximum beside it, and
 never let a difficulty comparison rest on medians from one pass of fifteen.
