@@ -1,0 +1,15 @@
+{
+  "name": "_pow-bench",
+  "version": "1.0.0",
+  "description": "What a proof-of-work challenge actually charges, and to whom: cost per probe, cost of a full solve including its tail, and what happens when several searches run at once, for a **compute-bound (SHA-256)** and a **memory-hard (Argon2id)** work function in the same engine.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "hash-wasm": "^4.12.0"
+  }
+}
