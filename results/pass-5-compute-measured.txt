@@ -1,0 +1,17 @@
+# compute-tier measured solves, 2026-08-11 20:18:38 EEST, load 0.08 0.25 0.50
+# compiled searcher (pow.wasm, sha256), n=15 independent searches per difficulty
+
+exports: memory, token_ptr, set_tlen, solve
+per probe   sha-256 (compiled searcher)  n=10 runs x 2,000,000  median 0.3778 us  min 0.3711  max 2.8658
+derived (2^bits x per-probe, expected value, NOT measured):
+  14 bits -> 16,384 probes = 6 ms
+  16 bits -> 65,536 probes = 25 ms
+  20 bits -> 1,048,576 probes = 396 ms
+  26 bits -> 67,108,864 probes = 25.4 s
+measured full solves, n=15 independent searches each:
+  14 bits  median 7.0 ms  min 1.2 ms  max 40.9 ms  | probes median 19,205 (mean expected 16,384)  | derived mean 6.2 ms
+  16 bits  median 19.7 ms  min 0.4 ms  max 75.7 ms  | probes median 54,595 (mean expected 65,536)  | derived mean 24.8 ms
+  20 bits  median 215.0 ms  min 40.6 ms  max 1.27 s  | probes median 577,752 (mean expected 1,048,576)  | derived mean 396.2 ms
+  26 bits  median 19.07 s  min 1.87 s  max 64.44 s  | probes median 95,249,460 (mean expected 67,108,864)  | derived mean 25.36 s
+
+# finished 2026-08-11 20:25:04 EEST
